@@ -36,3 +36,11 @@ The server runs on port **1920** (auto-detects next available) and provides an A
 ## License
 
 MIT
+
+### CLI settings backend
+
+The `/api/cli-config` route uses `lib/typed/cli-config.mts`. When editing it,
+run `npm run build:cli-config` in `server/` and commit the regenerated
+`lib/typed/cli-config.mjs` alongside the source. `npm test` checks that the
+generated file is current. The npm package and production image use that
+file directly, without TypeScript or install scripts at runtime.
