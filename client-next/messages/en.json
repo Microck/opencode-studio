@@ -474,6 +474,7 @@
     "toggleFailed": "Failed to toggle skill: {error}",
     "deleteTitle": "Delete Skill?",
     "deleteConfirm": "Delete {name}?",
+    "deleted": "{name} deleted",
     "title": "Skills",
     "docTitleFull": "Skills Documentation",
     "docTitle": "Skills",
