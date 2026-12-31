@@ -57,6 +57,7 @@ OpenCode Studio 支持多种语言：
 
 - **英文** (默认)
 - **中文 (zh-CN)** - 完整中文翻译
+- **法语 (fr)** - Traduction française complète
 
 可通过侧边栏底部的语言切换器切换语言。选择会保存在 cookie 中，刷新后保持。
 

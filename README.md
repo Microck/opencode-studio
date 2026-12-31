@@ -98,6 +98,7 @@ OpenCode Studio supports multiple languages:
 
 - **English** (default)
 - **Chinese (zh-CN)** - 完整中文翻译
+- **French (fr)** - Traduction française complète
 
 Language can be switched via the language switcher in the sidebar. Selection is saved in cookies and persists across sessions.
 
