@@ -537,7 +537,7 @@
   },
   "agents": {
     "nativePermissionsLabel": "Permissions OpenCode v2 ordonn\u00e9es (JSON)",
-    "nativePermissionsHint": "Les r\u00e8gles restent dans leur ordre d'origine. Utilisez action, resource et effet (ask, allow ou deny). Les interrupteurs d'outils h\u00e9rit\u00e9s et la temp\u00e9rature ne s'appliquent pas aux agents natifs v2.",
+    "nativePermissionsHint": "Les r\u00e8gles restent dans leur ordre d'origine. Utilisez action, resource et effect (ask, allow ou deny). Les interrupteurs d'outils h\u00e9rit\u00e9s et la temp\u00e9rature ne s'appliquent pas aux agents natifs v2.",
     "invalidNativePermissions": "Saisissez un tableau JSON valide de r\u00e8gles de permissions v2.",
     "sourceJson": "JSON",
     "sourceMarkdown": "Markdown",
