@@ -11,7 +11,7 @@ const { spawn, exec, execSync } = require('child_process');
 const yaml = require('js-yaml');
 const configProviders = require('./lib/config-providers');
 const { openReadOnlyDatabase } = require('./lib/read-only-database');
-const { readCliConfig, writeCliConfig } = require('./lib/cli-config');
+const typedCliConfig = () => import('./lib/typed/cli-config.mjs');
 const { readNativeCredentialMetadata } = require('./lib/native-credentials');
 const { pluginName, isNativeAgent, hasNativeMcp, readConfigMaps, agentView, mergeNativeAgentUpdate } = require('./lib/opencode-compat');
 const { corsOptions, setLocalNetworkAccessHeaders, rejectUntrustedOrigin } = require('./lib/cors-policy');
@@ -1240,13 +1240,19 @@ const loadAggregatedConfig = () => {
 };
 
 const cliConfigPath = () => path.join(process.env.XDG_CONFIG_HOME || path.join(HOME_DIR, '.config'), 'opencode', 'cli.json');
-app.get('/api/cli-config', (req, res) => {
-    try { res.json(readCliConfig(cliConfigPath())); }
-    catch (error) { res.status(500).json({ error: error.message }); }
+app.get('/api/cli-config', async (req, res) => {
+    try {
+        const { readCliConfig, nodeConfigFiles, responseFor } = await typedCliConfig();
+        const { status, body } = responseFor(readCliConfig(cliConfigPath()), nodeConfigFiles(atomicWriteFileSync));
+        res.status(status).json(body);
+    } catch (error) { res.status(500).json({ error: error.message }); }
 });
-app.post('/api/cli-config', (req, res) => {
-    try { res.json(writeCliConfig(cliConfigPath(), req.body, atomicWriteFileSync)); }
-    catch (error) { res.status(error.statusCode || 500).json({ error: error.message }); }
+app.post('/api/cli-config', async (req, res) => {
+    try {
+        const { writeCliConfig, nodeConfigFiles, responseFor } = await typedCliConfig();
+        const { status, body } = responseFor(writeCliConfig(cliConfigPath(), req.body), nodeConfigFiles(atomicWriteFileSync));
+        res.status(status).json(body);
+    } catch (error) { res.status(500).json({ error: error.message }); }
 });
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok', version: SERVER_VERSION }));

@@ -10,7 +10,9 @@
     "start": "node index.js",
     "register": "node register-protocol.js",
     "postinstall": "node register-protocol.js",
-    "test": "node --test profile-manager.test.js lib/*.test.js"
+    "test": "npm run check:cli-config && node --test profile-manager.test.js lib/*.test.js",
+    "build:cli-config": "node scripts/build-cli-config.cjs",
+    "check:cli-config": "node scripts/build-cli-config.cjs --check"
   },
   "keywords": [
     "opencode",
@@ -28,8 +30,13 @@
   "dependencies": {
     "body-parser": "^2.2.1",
     "cors": "^2.8.5",
+    "effect": "4.2.1",
     "express": "^5.2.1",
     "js-yaml": "^4.1.1",
     "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
   }
 }

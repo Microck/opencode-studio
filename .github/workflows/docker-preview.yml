@@ -44,6 +44,15 @@ jobs:
           test "$code" = 403
           code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Host: evil.example' http://127.0.0.1:3300/api/health)
           test "$code" = 403
+          # Exercise the CLI settings module shipped in the runtime image.
+          config_url=http://127.0.0.1:3300/api/cli-config
+          curl -fsS "$config_url" | jq -e '.exists == false and .revision == null'
+          config='{"theme":"fixture","unknown":{"keep":true}}'
+          revision=$(printf '%s' "$config" | sha256sum | cut -d' ' -f1)
+          body=$(jq -nc --arg content "$config" '{content:$content,revision:null}')
+          curl -fsS -H 'Content-Type: application/json' --data "$body" "$config_url" |
+            jq -e --arg content "$config" --arg revision "$revision" '.exists and .content == $content and .revision == $revision'
+          test "$(curl -sS -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' --data "$body" "$config_url")" = 409
           # A second container sharing the same data must not acquire the lock.
           docker run -d --name studio-conflict -v studio-restart-home:/home/node studio-pr-test
           test "$(docker wait studio-conflict)" != 0
@@ -57,6 +66,8 @@ jobs:
             sleep 2
           done
           curl -fsS http://127.0.0.1:3300/api/health >/dev/null
+          curl -fsS "$config_url" |
+            jq -e --arg content "$config" --arg revision "$revision" '.exists and .content == $content and .revision == $revision'
       - name: Test authenticated gateway
         run: |
           set -eu
